@@ -21,6 +21,7 @@ public:
         prev = root->val;
         helper(root->right,ans);
     }
+
     int minDiffInBST(TreeNode* root) {
     int ans = INT_MAX;
         helper(root,ans);
