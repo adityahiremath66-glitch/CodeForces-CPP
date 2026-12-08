@@ -11,8 +11,7 @@
 class Solution {
 public:
     ListNode* oddEvenList(ListNode* head) {
-        if(head == NULL) return NULL;
-        if(head->next == NULL || head->next->next == NULL ){
+        if(head == NULL || head->next == NULL || head->next->next == NULL){
             return head;
         }
     ListNode* temp = head->next;
