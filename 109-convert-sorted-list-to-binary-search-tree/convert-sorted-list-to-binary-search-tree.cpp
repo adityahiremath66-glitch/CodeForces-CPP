@@ -22,22 +22,22 @@
 class Solution {
 public:
     TreeNode* sortedListToBST(ListNode* head) {
-        if(!head) return NULL;
+        if(!head) return NULL;                         //Base Case/Edge Case
         if(!head->next) return new TreeNode(head->val);
         
-    ListNode* slow = head;
-    ListNode* fast = head;
-    ListNode* slow_prev = NULL;
-
-        while(fast && fast->next){
-            slow_prev = slow;
+    ListNode* slow = head;         //Use Slow/fast pointers to find mid value easily !!
+    ListNode* fast = head;  
+    ListNode* slow_prev = NULL;    //Use Slow prev to store the prev value of slow
+                                    
+        while(fast && fast->next){  
+            slow_prev = slow;       
             slow = slow->next;
             fast = fast->next->next;
         }
 
     TreeNode* root = new TreeNode(slow->val);
-    slow_prev->next = NULL;
-    root->left = sortedListToBST(head);
+    slow_prev->next = NULL;         //Break the linked list into half using slow_prev
+    root->left = sortedListToBST(head);                        
     root->right = sortedListToBST(slow->next);
         return root;
     }
