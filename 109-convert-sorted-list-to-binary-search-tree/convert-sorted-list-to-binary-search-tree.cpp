@@ -21,23 +21,24 @@
  */
 class Solution {
 public:
-    TreeNode* helper(vector<int>& v,int st,int end){
-        if(st > end) return NULL;
-        int mid = st+(end-st)/2;
-        TreeNode* root = new TreeNode(v[mid]);
-        root->left = helper(v,st,mid-1);
-        root->right = helper(v,mid+1,end);
-
-        return root;
-    }
-
     TreeNode* sortedListToBST(ListNode* head) {
-    vector<int> v;
-    ListNode* temp = head;
-        while(temp != NULL){
-            v.push_back(temp->val);
-            temp = temp->next;
+        if(!head) return NULL;
+        if(!head->next) return new TreeNode(head->val);
+        
+    ListNode* slow = head;
+    ListNode* fast = head;
+    ListNode* slow_prev = NULL;
+
+        while(fast && fast->next){
+            slow_prev = slow;
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        return helper(v,0,v.size()-1);
+
+    TreeNode* root = new TreeNode(slow->val);
+    slow_prev->next = NULL;
+    root->left = sortedListToBST(head);
+    root->right = sortedListToBST(slow->next);
+        return root;
     }
 };
