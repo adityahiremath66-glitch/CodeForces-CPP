@@ -11,10 +11,18 @@
  */
 class Solution {
 public:
+    map<pair<int,int>,vector<TreeNode*>> mp;
     vector<TreeNode*> buildTree(int st,int end){
         if(st > end) return {NULL};
-        if(st == end) return {new TreeNode(st)};
+        if(st == end){
+            TreeNode* root = new TreeNode(st);
+            mp[{st,end}] = {root};
+            return {root};
+        }
 
+        if(mp.find({st,end}) != mp.end()){
+            return mp[{st,end}];
+        }
     vector<TreeNode*> res;
         for(int i=st; i<=end; i++){
             vector<TreeNode*> left_bsts = buildTree(st,i-1);
@@ -29,6 +37,7 @@ public:
                 }
             }
         }
+        mp[{st,end}] = res;
         return res;
     }
 
